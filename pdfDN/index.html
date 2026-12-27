@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF DN</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("pdfdn-theme") || "light"; } catch {}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PDF DN</h1>
+      <p id="status" role="status">Sẵn sàng</p>
+    </header>
+    <section id="card">
+      <div id="stage" class="blank">
+        <p id="empty" class="muted">File PDF sẽ xuất hiện tại đây. Nhấn vào khung hoặc nút "Nhập file" để thêm một hoặc nhiều file .pdf.</p>
+        <span id="plus" aria-hidden="true">+</span>
+        <ul id="file-list" hidden></ul>
+      </div>
+
+      <div id="tools" class="row">
+        <button type="button" id="btn-import" class="btn red">Nhập file</button>
+
+        <div class="slot">
+          <button type="button" id="btn-image" class="btn dark" aria-expanded="false" disabled>Chuyển ảnh</button>
+          <input type="text" id="input-image" class="drop-input" placeholder="1,3-5" hidden />
+        </div>
+
+        <div class="slot">
+          <button type="button" id="btn-delete" class="btn dark" aria-expanded="false" disabled>Xóa trang</button>
+          <input type="text" id="input-delete" class="drop-input" placeholder="1,3-5" hidden />
+        </div>
+
+        <div class="slot">
+          <button type="button" id="btn-split" class="btn dark" aria-expanded="false" disabled>Tách PDF</button>
+          <input type="text" id="input-split" class="drop-input" placeholder="1,3-5" hidden />
+        </div>
+
+        <button type="button" id="btn-merge" class="btn dark" aria-expanded="false" disabled>Ghép PDF</button>
+
+        <button type="button" id="btn-export" class="btn blue" disabled>Xuất file</button>
+        <button type="button" id="theme" class="btn plain end">Giao diện: Sáng</button>
+      </div>
+
+      <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden />
+      <p id="note" class="muted small"></p>
+    </section>
+  </main>
+
+  <div id="viewer" hidden>
+    <aside id="viewer-thumbs"></aside>
+    <div id="viewer-main"></div>
+    <button type="button" id="viewer-native-btn" title="Mở file PDF gốc bằng trình xem của trình duyệt">Mở tab gốc</button>
+    <button type="button" id="viewer-close" aria-label="Đóng xem full">✕</button>
+    <div id="zoom-bar">
+      <button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button>
+      <input type="text" id="zoom-input" value="100" aria-label="Phần trăm thu phóng" />
+      <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
